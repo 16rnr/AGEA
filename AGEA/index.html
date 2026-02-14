@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Selección de Usuario - SkillLink</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: sans-serif; }
+        
+        body {
+            background-color: #6da0e3;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        h1 {
+            color: white;
+            margin-bottom: 40px;
+            text-align: center;
+            font-size: 2rem;
+        }
+        
+        .grid-usuarios {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 20px;
+            width: 100%;
+            max-width: 800px;
+        }
+
+        .tarjeta-usuario {
+            background-color: white;
+            width: 160px;
+            height: 160px;
+            border-radius: 15px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            transition: transform 0.2s;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+
+        .tarjeta-usuario:hover { transform: scale(1.05); }
+
+        .tarjeta-usuario i {
+            font-size: 3.5rem;
+            color: #6da0e3;
+            margin-bottom: 12px;
+        }
+
+        .tarjeta-usuario span {
+            color: #444;
+            font-weight: bold;
+            font-size: 0.9rem;
+        }
+
+        /* Botón de Salir (Solo Icono) */
+        .footer-salir {
+            margin-top: 60px;
+        }
+
+        .btn-salir {
+            background-color: white;
+            color: #e74c3c;
+            border: none;
+            width: 65px;
+            height: 65px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-size: 1.8rem;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+            transition: all 0.3s;
+        }
+
+        .btn-salir:hover {
+            background-color: #e74c3c;
+            color: white;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Elige el usuario</h1>
+
+    <div class="grid-usuarios">
+        <a href="login.html" class="tarjeta-usuario">
+            <i class="fas fa-user-graduate"></i>
+            <span>Alumno</span>
+        </a>
+        <a href="login.html" class="tarjeta-usuario">
+            <i class="fas fa-chalkboard-teacher"></i>
+            <span>Docente</span>
+        </a>
+        <a href="login.html" class="tarjeta-usuario">
+            <i class="fas fa-user-tie"></i>
+            <span>Administrador</span>
+        </a>
+    </div>
+
+    <div class="footer-salir">
+        <a href="splashscreen.html" class="btn-salir" title="Salir">
+            <i class="fas fa-power-off"></i>
+        </a>
+    </div> 
+
+</body>
+</html>

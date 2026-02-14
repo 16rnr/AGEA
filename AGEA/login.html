@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Iniciar Sesión</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #6da0e3;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .login-container {
+            width: 100%;
+            max-width: 400px;
+            text-align: center;
+        }
+
+        h1 {
+            color: white;
+            margin-bottom: 50px;
+            letter-spacing: 2px;
+            font-size: 2.2rem;
+            text-transform: uppercase;
+        }
+
+        .input-row {
+            display: flex;
+            align-items: center;
+            margin-bottom: 30px;
+            gap: 15px;
+        }
+
+        .input-row i {
+            font-size: 2.8rem;
+            color: white;
+            width: 60px;
+            display: flex;
+            justify-content: center;
+        }
+
+        .input-row input {
+            flex: 1;
+            padding: 15px;
+            border: none;
+            border-radius: 5px;
+            font-size: 1.1rem;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            outline: none;
+        }
+
+        .forgot-pass {
+            display: block;
+            color: white;
+            text-decoration: none;
+            margin-bottom: 60px;
+            font-size: 0.95rem;
+            opacity: 0.9;
+        }
+
+        .forgot-pass:hover {
+            text-decoration: underline;
+        }
+
+        .nav-actions {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .btn-nav {
+            background: none;
+            border: none;
+            color: white;
+            font-size: 3.5rem;
+            cursor: pointer;
+            text-decoration: none;
+            transition: transform 0.2s, opacity 0.2s;
+            display: flex;
+            align-items: center;
+        }
+
+        .btn-nav:hover {
+            opacity: 0.8;
+            transform: scale(1.1);
+        }
+
+        @media (max-width: 380px) {
+            h1 { font-size: 1.8rem; }
+            .input-row i { font-size: 2.2rem; width: 45px; }
+            .btn-nav { font-size: 2.8rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="login-container">
+        <h1>INICIAR SESIÓN</h1>
+
+        <form id="loginForm">
+            <div class="input-row">
+                <i class="far fa-user"></i>
+                <input type="text" id="usuario" placeholder="Usuario" required>
+            </div>
+
+            <div class="input-row">
+                <i class="fas fa-unlock-alt"></i>
+                <input type="password" id="password" placeholder="Contraseña" required>
+            </div>
+
+            <a href="#" class="forgot-pass">¿Olvidaste la contraseña?</a>
+
+            <div class="nav-actions">
+                <a href="index.html" class="btn-nav" title="Volver">
+                    <i class="fas fa-arrow-left"></i>
+                </a>
+                
+                <button type="submit" class="btn-nav" title="Entrar">
+                    <i class="fas fa-sign-in-alt"></i>
+                </button>
+            </div>
+        </form>
+    </div>
+
+    <script>
+        document.getElementById('loginForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            const user = document.getElementById('usuario').value;
+            const pass = document.getElementById('password').value;
+
+            if (user === 'docente' && pass === '12345') {
+                window.location.href = 'docente.html';
+            } 
+            else if (user === 'admin' && pass === '12345') {
+                window.location.href = 'administrador.html';
+            } 
+            else if (user === 'alumno' && pass === '12345') {
+                window.location.href = 'alumno.html';
+            } 
+            else {
+                alert('Usuario o contraseña incorrectos. Intenta de nuevo.');
+            }
+        });
+    </script>
+
+</body>
+</html>
